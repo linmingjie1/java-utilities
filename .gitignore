@@ -1,0 +1,70 @@
+# ===== Go =====
+# 编译输出
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go 工作区
+go.work
+go.work.sum
+
+# 依赖缓存（通常不需要提交）
+vendor/
+
+# ===== Java / Gradle =====
+*.class
+*.jar
+*.war
+*.ear
+
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== Node.js / Web =====
+node_modules/
+dist/
+.cache/
+.parcel-cache/
+.vite/
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== 环境变量 =====
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# ===== 上传文件 =====
+server/uploads/*
+!server/uploads/.gitkeep
+
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== 构建产物 =====
+server/build/
+web/dist/
+
+# ===== 其他 =====
+*.log
+*.pem
+*.key
+*.crt

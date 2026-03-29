@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: utilities-server
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/db_utilities?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: root
+      database: 0
+      timeout: 10s
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+logging:
+  level:
+    org.springframework.data.repository.config.RepositoryConfigurationExtensionSupport: warn
+    org.springframework.data.repository.config.RepositoryConfigurationDelegate: warn
+    org.flywaydb: warn
+    org.hibernate.orm.connections.pooling: warn
+
+server:
+  address: 0.0.0.0
+  port: 8080
+  shutdown: graceful
+  tomcat:
+    connection-timeout: 10s
+
+spring.lifecycle:
+  timeout-per-shutdown-phase: 10s
+
+app:
+  upload-dir: storage/uploads
+  max-page-size: 100
+  jwt:
+    issuer: server-issuer
+    secret: replace-with-production-secret-replace-with-production-secret-123456
+    access-seconds: 1800
+    refresh-seconds: 604800

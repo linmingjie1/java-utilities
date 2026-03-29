@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:utilities;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: false
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+
+server:
+  port: 0
+
+app:
+  upload-dir: storage/uploads
+  max-page-size: 100
+  jwt:
+    issuer: test-issuer
+    secret: replace-with-test-secret-replace-with-test-secret-123456
+    access-seconds: 1800
+    refresh-seconds: 604800
